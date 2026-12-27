@@ -135,6 +135,7 @@ The OSC API is not yet final and may change without notice.
 | `/input/{1..4}/gain` | `f` 0-75 (n=1,2) 0-24 (n=3,4) | Input *n* gain |
 | `/input/{1..2}/48v` | `i` enabled | Input *n* phantom power enabled |
 | `/input/{3..8}/reflevel` | `i` 0=+4dBu 1=+13dBu 2=+19dBu | Input *n* reference level |
+| `/hardware/store` | `i` 1-6 | **W** Store the current state as setup *n* on the device |
 | `/durec/status` | `i` | DURec status |
 | `/refresh` | none | **W** Refresh device registers |
 | `/register` | `ii...` register, value | **W** Set device register explicitly |
