@@ -13,5 +13,11 @@
 		<key name="recv-port" type="u">
 			<default>8222</default>
 		</key>
+		<key name="window-size" type="(ii)">
+			<default>(1400, 1000)</default>
+		</key>
+		<key name="window-maximized" type="b">
+			<default>false</default>
+		</key>
 	</schema>
 </schemalist>
