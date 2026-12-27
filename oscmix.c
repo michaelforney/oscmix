@@ -267,7 +267,7 @@ setmixlevel(const struct input *in, const struct output *out, float level)
 	val = lroundf(level * 0x8000);
 	assert(val >= 0);
 	assert(val <= 0x10000);
-	if (val > 0x4000)
+	if (val >= 0x4000)
 		val = (val >> 3) - 0x8000;
 	setreg(reg, val);
 }
