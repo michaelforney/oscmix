@@ -567,15 +567,38 @@ output_modify(GtkTreeModel *model, GtkTreeIter *iter, GValue *val, int col, gpoi
 	}
 }
 
+static gboolean
+on_window_delete(GtkWidget *widget, GdkEvent *event, gpointer ptr)
+{
+	GSettings *settings;
+	gboolean maximized;
+	int width, height;
+
+	settings = ptr;
+	maximized = gtk_window_is_maximized(GTK_WINDOW(widget));
+	g_settings_set_boolean(settings, "window-maximized", maximized);
+	if (!maximized) {
+		gtk_window_get_size(GTK_WINDOW(widget), &width, &height);
+		g_settings_set(settings, "window-size", "(ii)", width, height);
+	}
+	return FALSE;
+}
+
 static void
 oscmix_window_init(OSCMixWindow *self)
 {
 	GSettings *settings;
+	int width, height;
 
 	gtk_widget_init_template(GTK_WIDGET(self));
 	self->osc = mixer_new();
 
 	settings = g_settings_new("oscmix");
+	g_settings_get(settings, "window-size", "(ii)", &width, &height);
+	gtk_window_set_default_size(GTK_WINDOW(self), width, height);
+	if (g_settings_get_boolean(settings, "window-maximized"))
+		gtk_window_maximize(GTK_WINDOW(self));
+	g_signal_connect(self, "delete-event", G_CALLBACK(on_window_delete), settings);
 	g_settings_bind(settings, "send-host", self->send_host, "text", G_SETTINGS_BIND_DEFAULT);
 	g_settings_bind(settings, "send-port", self->send_port, "value", G_SETTINGS_BIND_DEFAULT);
 	g_settings_bind(settings, "recv-host", self->recv_host, "text", G_SETTINGS_BIND_DEFAULT);
