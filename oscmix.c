@@ -1047,7 +1047,8 @@ setdurecstop(struct context *ctx, struct oscmsg *msg)
 {
 	if (oscend(msg) != 0)
 		return;
-	setval(ctx, 0x8120);
+	/* playback has a stop command of its own */
+	setval(ctx, durec.status == 10 || durec.status == 11 ? 0x8121 : 0x8120);
 }
 
 static void
@@ -1073,6 +1074,8 @@ setdurecdelete(struct context *ctx, struct oscmsg *msg)
 
 	val = oscgetint(msg);
 	if (oscend(msg) != 0)
+		return;
+	if (val < 0 || val >= durec.fileslen)
 		return;
 	setval(ctx, 0x8000 | val);
 }
@@ -1322,10 +1325,10 @@ static const struct node roottree[] = {
 		{0},
 	}},
 	{"durec", .tree=(const struct node[]){
-		{"play", .set=setdurecplay},
-		{"stop", .set=setdurecstop},
-		{"record", .set=setdurecrecord},
-		{"delete", .set=setdurecdelete},
+		{"play", DUREC_CONTROL, .set=setdurecplay},
+		{"stop", DUREC_CONTROL, .set=setdurecstop},
+		{"record", DUREC_CONTROL, .set=setdurecrecord},
+		{"delete", DUREC_DELETE, .set=setdurecdelete},
 		{"file", DUREC_FILE, .set=setdurecfile, .new=newdurecfile},
 		{NULL, DUREC_STATUS, .new=newdurecstatus},
 		{NULL, DUREC_TIME, .new=newdurectime},
