@@ -905,12 +905,12 @@ newdurecfreespace(struct context *ctx, int val)
 }
 
 static void
-resizedurecfiles(size_t len)
+resizedurecfiles(int len)
 {
 	if (len < 0 || len == durec.fileslen)
 		return;
 	durec.files = realloc(durec.files, len * sizeof *durec.files);
-	if (!durec.files)
+	if (!durec.files && len > 0)
 		fatal(NULL);  /* XXX: probably shouldn't exit */
 	if (len > durec.fileslen)
 		memset(durec.files + durec.fileslen, 0, (len - durec.fileslen) * sizeof *durec.files);
@@ -981,6 +981,8 @@ newdurecrecordtime(struct context *ctx, int val)
 static void
 newdurecindex(struct context *ctx, int val)
 {
+	if (val < 0)
+		val = -1;
 	if (val + 1 > durec.fileslen)
 		resizedurecfiles(val + 1);
 	durec.index = val;
