@@ -520,6 +520,19 @@ newdspstatus(struct context *ctx, int val)
 }
 
 static void
+setstore(struct context *ctx, struct oscmsg *msg)
+{
+	int val;
+
+	val = oscgetint(msg);
+	if (oscend(msg) != 0)
+		return;
+	if (val < 1 || val > 6)
+		return;
+	setval(ctx, 0x0910 + val - 1);
+}
+
+static void
 newarcdelta(struct context *ctx, int val)
 {
 }
@@ -1315,6 +1328,7 @@ static const struct node roottree[] = {
 		}, .enumlen=3},
 		{"remapkeys", HARDWARE_REMAPKEYS, .set=setbool, .new=newbool},
 		{"eqdrecord", .set=seteqdrecord},
+		{"store", HARDWARE_STORE, .set=setstore},
 		{NULL, HARDWARE_DSPVERLOAD, .new=newdspload},
 		{NULL, HARDWARE_DSPAVAIL, .new=newdspavail},
 		{NULL, HARDWARE_DSPSTATUS, .new=newdspstatus},

@@ -448,6 +448,7 @@ ctltoreg(enum control ctl, const struct param *p)
 	roomeq:                       if (p->out == -1) break;
 	                              return reg + (p->out << 5);
 	case REFRESH:                 return 0x3E04;
+	case HARDWARE_STORE:          return 0x3E06;
 	case DUREC_CONTROL:           return 0x3E9A;
 	case DUREC_DELETE:            return 0x3E9B;
 	case DUREC_FILE:              return 0x3E9C;
